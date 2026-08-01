@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-profit-margin"
+version = "0.1.0"
+description = "Stdlib-only margin/markup calculator, integer-cents-safe: solve price, margin, or markup from any one of the other two, with optional breakeven-units."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["profit-margin", "markup", "pricing", "breakeven", "money", "decimal"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Verified zero third-party imports across profit_margin/*.py: only decimal
+# and math (both stdlib). Keep this list empty.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["profit_margin*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-rwa-yield-calc"
+version = "1.0.0"
+description = "Stdlib-only, integer-cents-safe yield calculator for tokenized (RWA) fixed-income investments: per-distribution amount, gross/net totals, management fee, and effective APY."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["rwa", "yield", "tokenization", "fixed-income", "apy", "calculator"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Verified zero third-party imports across rwa_yield_calc/*.py: only decimal,
+# dataclasses, math, importlib, and pkgutil (test-only) — all stdlib. Keep
+# this list empty.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["rwa_yield_calc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

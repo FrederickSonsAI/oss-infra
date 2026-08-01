@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-agent-runtime"
+version = "0.1.0"
+description = "Composite mini agent-runtime: wires cost-capped billing, prompt caching, retry-with-backoff, durable memory, and an append-only event log into one turn() call around an injected, network-free LLM callable."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["agent", "llm", "runtime", "cost-tracking", "caching", "retry", "memory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# This package does not implement its own billing/caching/retry/memory/event-
+# log logic — it composes five sibling packages from this same repo, each
+# already published on its own. requires-python floor (3.10) matches the
+# strictest of the five (fs-amem).
+dependencies = [
+    "fs-amem @ git+https://github.com/FrederickSonsAI/oss-infra.git#subdirectory=amem",
+    "fs-costledger @ git+https://github.com/FrederickSonsAI/oss-infra.git#subdirectory=costledger",
+    "fs-promptcache @ git+https://github.com/FrederickSonsAI/oss-infra.git#subdirectory=promptcache",
+    "fs-retrykit @ git+https://github.com/FrederickSonsAI/oss-infra.git#subdirectory=retrykit",
+    "fs-jsonlstore @ git+https://github.com/FrederickSonsAI/oss-infra.git#subdirectory=jsonlstore",
+]
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["agent_runtime*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

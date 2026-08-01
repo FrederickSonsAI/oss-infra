@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-overnight-engineer"
+version = "0.1.0"
+description = "Point it at a git repo and a backlog; it builds each item with an injected LLM, runs your tests, self-reviews the diff, and opens a review-only pull request. Never merges."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["autonomous-agent", "llm", "code-review", "git-automation", "pull-request", "ai-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+# Verified zero third-party imports across overnight_engineer/*.py: only
+# dataclasses, json, logging, pathlib, re, subprocess, sys, time, typing, and
+# __future__ (all stdlib). The package never imports an LLM provider SDK or a
+# GitHub client library — it shells out to the system `git` and `gh` binaries
+# via subprocess, and the LLM is injected by the caller against a Protocol.
+# Keep this list empty.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["overnight_engineer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

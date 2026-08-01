@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-zerocost-gateway"
+version = "0.1.0"
+description = "Stdlib-only, OpenAI-compatible LLM HTTP gateway: cost-ordered provider routing with fallback, a quality gate, a SQLite response cache, and an append-only JSONL cost ledger that proves $0 spend."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["llm-gateway", "openai-compatible", "llm-router", "cost-tracking", "cache", "free-tier"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Verified zero third-party imports across zerocost_gateway/**/*.py: only
+# hashlib, json, os, re, sqlite3, threading, dataclasses, datetime, pathlib,
+# typing, http.server, urllib.request, urllib.error, urllib.parse, sys, and
+# time (all stdlib). The README's "Adding a Provider" example imports httpx,
+# but that is illustrative only — no shipped module imports it. Keep this
+# list empty.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["zerocost_gateway*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

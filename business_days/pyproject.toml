@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-business-days"
+version = "0.1.0"
+description = "Stdlib-only business-day calculator: add/subtract business days, count business days in a range, and check business-day status, skipping weekends and a caller-supplied holiday list."
+readme = "README.md"
+# business_days/core.py annotates a parameter as `list[str] | None` without
+# `from __future__ import annotations`, so that annotation is evaluated
+# eagerly at class-definition time (i.e. at import). The `X | Y` union
+# syntax on a subscripted generic (PEP 604 + PEP 585 together) only works
+# at runtime on Python 3.10+; on 3.9 and earlier, `import business_days`
+# raises `TypeError` before any of this package's code ever runs. Pinning
+# the floor here rather than "fixing" the source, per the packaging brief.
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["business-days", "dates", "holidays", "calendar", "date-arithmetic"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Verified zero third-party imports across business_days/*.py: only
+# datetime (stdlib). Keep this list empty.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["business_days*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

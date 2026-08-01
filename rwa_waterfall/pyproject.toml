@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-rwa-waterfall"
+version = "0.1.0"
+description = "Stdlib-only, integer-cents distribution-waterfall engine for RWA/private-equity-style deals: return-of-capital, preferred return, GP carry, and pro-rata tiers with an lp/gp split."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add `email = "..."` to the authors entry above once a
+# real support/contact address exists for this package.
+keywords = ["waterfall", "rwa", "private-equity", "distribution", "carry", "preferred-return"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Verified zero third-party imports across rwa_waterfall/*.py: only math,
+# dataclasses, decimal, collections.abc, typing, and __future__ (all
+# stdlib). Keep this list empty.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this package has
+# a public repo host — no live URL exists yet, so none is listed here.
+
+[tool.setuptools.packages.find]
+include = ["rwa_waterfall*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

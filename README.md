@@ -1,12 +1,14 @@
 # oss-infra
 
-Eight small, stdlib-only Python packages, extracted from production use at
+Eighteen small, stdlib-only Python packages, extracted from production use at
 [Frederick & Sons](https://frederickandsons.xyz) and open-sourced as standalone
 libraries. Each has its own `pyproject.toml`, test suite, and README — install
 only the ones you need.
 
-None of these depend on each other or on any Frederick & Sons product; they're
-independently usable, zero-dependency building blocks.
+Nearly all of these are independently usable, zero-dependency building
+blocks with no dependency on each other or on any Frederick & Sons product.
+The one exception is `agent_runtime`, a composite that wires five of its
+siblings together — called out below.
 
 | Package | PyPI | What it does |
 |---|---|---|
@@ -18,6 +20,16 @@ independently usable, zero-dependency building blocks.
 | [`mdreport`](mdreport/) | `fs-mdreport` | Fluent builder for Markdown reports — headings, tables, code blocks, deterministic output. |
 | [`vecmemo`](vecmemo/) | `fs-vecmemo` | Tiny in-memory vector index: cosine-ranked recall, no network calls. |
 | [`amem`](amem/) | `fs-amem` | Durable agent memory: store, recall, consolidate, reflect. Ships a lexical `HashEmbedder` by default — see its README for the honesty note on what "semantic recall" means here. |
+| [`agent_runtime`](agent_runtime/) | `fs-agent-runtime` | Composite agent-turn loop wiring `amem`/`costledger`/`promptcache`/`retrykit`/`jsonlstore` together: cache → budget-cap → retry → bill → memory → event log. |
+| [`rwa_cap_table`](rwa_cap_table/) | `fs-rwa-cap-table` | Tokenized cap-table tracker — ownership %, fully-diluted %, HHI, transfers. |
+| [`rwa_waterfall`](rwa_waterfall/) | `fs-rwa-waterfall` | LP/GP distribution-waterfall calculator — pref, return-of-capital, carry, pro-rata. |
+| [`rwa_yield_calc`](rwa_yield_calc/) | `fs-rwa-yield-calc` | Fixed-income yield calculator for tokenized assets — per-distribution, gross/net, effective APY. |
+| [`business_days`](business_days/) | `fs-business-days` | Adds/counts business days, skipping weekends and holidays. |
+| [`text_stats`](text_stats/) | `fs-text-stats` | Text readability stats — word/sentence count, syllables, Flesch-Kincaid grade. |
+| [`unit_converter`](unit_converter/) | `fs-unit-converter` | Converts length, weight, temperature, and volume units. |
+| [`profit_margin`](profit_margin/) | `fs-profit-margin` | Solves price, margin%, or markup% given any two of the three. |
+| [`overnight_engineer`](overnight_engineer/) | `fs-overnight-engineer` | Generic backlog-to-PR coding agent — plans, builds, tests, self-reviews, drafts a PR. |
+| [`zerocost_gateway`](zerocost_gateway/) | `fs-zerocost-gateway` | OpenAI-compatible multi-provider LLM HTTP gateway, free-tier-first, with a cost ledger. |
 
 ## Install
 
@@ -28,7 +40,7 @@ they're on PyPI, install directly from a subdirectory of this repo:
 pip install "git+https://github.com/FrederickSonsAI/oss-infra.git#subdirectory=costledger"
 ```
 
-Swap `costledger` for any of the eight directory names above.
+Swap `costledger` for any of the directory names above.
 
 ## Why these exist
 
