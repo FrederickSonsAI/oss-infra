@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distribution name is "fs-tokenbucket" -- plain "tokenbucket" is already
+# taken on PyPI (a different, unrelated package, live since 2015; confirmed
+# via https://pypi.org/pypi/tokenbucket/json before picking this name). The
+# import name is unaffected: `pip install fs-tokenbucket`, then
+# `import tokenbucket`.
+name = "fs-tokenbucket"
+version = "1.0.0"
+description = "Stdlib-only, thread-safe rate limiting: token bucket + sliding window."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: add an `email = "..."` field to the authors table above before
+# publishing to PyPI.
+keywords = [
+    "rate-limiter",
+    "rate-limiting",
+    "token-bucket",
+    "sliding-window",
+    "throttling",
+    "concurrency",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Genuinely zero -- every import across the package is stdlib
+# (threading/time/collections/contextlib/abc/math/typing). Verified by
+# reading every import statement in tokenbucket/*.py; do not add a dependency
+# here without re-auditing that claim in README.md too.
+dependencies = []
+
+# TODO: add [project.urls] (Homepage / Source / Issues) once this has a
+# public repository home -- intentionally omitted rather than filled with a
+# placeholder link that would 404.
+
+[tool.setuptools.packages.find]
+include = ["tokenbucket*"]
+exclude = ["tests*"]

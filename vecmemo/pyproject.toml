@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-vecmemo"
+version = "0.1.0"
+description = "Tiny stdlib-only in-memory vector index: deterministic hash-based feature vectors, cosine similarity, top-k recall."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Frederick & Sons" },  # TODO: contact email
+]
+keywords = [
+    "vector-index",
+    "cosine-similarity",
+    "feature-hashing",
+    "in-memory",
+    "deduplication",
+    "stdlib-only",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = []
+
+# No [project.urls] Homepage/Repository: no confirmed public repo slug exists
+# yet for this release batch — a guessed URL would ship a dead/wrong link on
+# a credibility-building OSS surface. Add it when the repo is real.
+
+[tool.setuptools]
+# Explicit package list: the flat layout also contains tests/ (no
+# __init__.py, so setuptools autodiscovery would skip it anyway), but
+# naming vecmemo directly avoids relying on that autodiscovery heuristic.
+packages = ["vecmemo"]

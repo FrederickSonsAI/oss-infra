@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+# Distribution name is "fs-amem" (brand-consistent with the fs-costledger /
+# fs-promptcache OSS batch); the importable package stays "amem" so existing
+# `from amem import ...` usage / vendoring instructions don't change.
+name = "fs-amem"
+version = "0.1.0"
+description = "Durable, queryable agent memory with a self-improvement loop. Zero external dependencies; pluggable embedder/LLM."
+readme = "README.md"
+license = { text = "MIT" }
+# dataclass(slots=True) (amem/base.py, amem/config.py, amem/reflect.py) is a
+# 3.10+ stdlib feature — installing on 3.9 fails at import with TypeError, so
+# gate it here rather than at first-import surprise.
+requires-python = ">=3.10"
+authors = [
+    { name = "Frederick & Sons" },  # TODO: contact email
+]
+keywords = ["agent", "memory", "llm", "embeddings", "sqlite", "recall", "agent-memory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Verified zero third-party imports across amem/*.py: only hashlib, math, re,
+# json, sqlite3, threading, time, uuid, os, pathlib, dataclasses, typing,
+# contextlib — all stdlib. Keep this list empty; if a real embedder/LLM
+# client (e.g. openai) is added as an optional extra later, it belongs under
+# [project.optional-dependencies], not here.
+dependencies = []
+# No [project.urls] Homepage/Repository entry: no confirmed public repo slug
+# exists yet for this release batch — a guessed URL would ship a dead/wrong
+# link on a credibility-building OSS surface. Add it when the repo is real.
+
+[tool.hatch.build.targets.wheel]
+# Project name (fs-amem) != import package name (amem); hatchling's
+# name-based auto-detect would look for fs_amem/ and find nothing. Point it
+# at the real package explicitly.
+packages = ["amem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fs-mdreport"
+version = "0.1.0"
+description = "Small stdlib-only fluent builder for Markdown reports (headings, bullets, GFM tables)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Frederick & Sons" },
+]
+# TODO: contact email — add e.g. { name = "Frederick & Sons", email = "..." }
+# above before publishing.
+keywords = ["markdown", "report", "builder", "gfm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+# Distribution name (fs-mdreport) differs from the import name (mdreport);
+# tell hatchling explicitly which directory is the package so flat-layout
+# auto-detection doesn't have to guess between mdreport/ and tests/.
+[tool.hatch.build.targets.wheel]
+packages = ["mdreport"]

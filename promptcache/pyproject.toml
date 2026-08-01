@@ -1,0 +1,54 @@
+# pyproject.toml — build + distribution metadata for fs-promptcache.
+#
+# PyPI distribution name is "fs-promptcache" ("promptcache" is already taken
+# on PyPI). The import name stays `promptcache` (see README) — that mismatch
+# is why [tool.hatch.build.targets.wheel].packages is set explicitly below:
+# hatchling's default package auto-detection looks for a top-level directory
+# matching the *normalized project name* ("fs_promptcache"), which doesn't
+# exist here, so without this override the build fails with "Unable to
+# determine which files to ship inside the wheel using the following
+# heuristics."
+
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fs-promptcache"
+version = "0.1.0"
+description = "Content-addressed, JSONL-backed cache for LLM prompt/response pairs, with TTL expiry."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Frederick & Sons" },  # TODO: contact email
+]
+keywords = ["cache", "caching", "llm", "prompt-caching", "jsonl"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+# See note at top of file: distribution name != import name, so hatchling
+# can't auto-detect which directory is the package — must be explicit.
+packages = ["promptcache"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/promptcache",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+]
